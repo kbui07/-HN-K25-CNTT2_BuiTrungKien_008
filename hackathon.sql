@@ -113,7 +113,8 @@ limit 2 offset 2;
 select rs.reservation_id, g.full_name, r.room_name, rs.check_in_date
 from reservations rs
 join guests g on g.guest_id = rs.guest_id
-join rooms r on r.room_id = rs.room_id;
+join rooms r on r.room_id = rs.room_id
+where rs.status = 'Booked';
 
 -- Liệt kê tất cả các Loại phòng (RoomType) và tên phòng (room_name) thuộc loại đó. Hiển thị cả những loại phòng chưa có phòng nào.
 select rt.type_name, r.room_name
